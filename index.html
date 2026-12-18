@@ -530,67 +530,69 @@
     #settings{right:8px; top:78px; width:190px;}
   }
 
-  /* ---- 手机横屏 v9：地图占满高度，波次/可建造/塔卡/开始战斗全部收进右侧竖槽 ---- */
+  /* ---- 手机横屏 v10：右栏减半，地图满高铺满，HUD 悬浮其上 ---- */
   @media (orientation:landscape) and (max-height:560px){
-    #hud{padding:4px 8px 0; gap:6px;}
-    .badge .lv{height:30px; padding:0 8px 0 9px; font-size:12px; letter-spacing:.2px;}
-    .badge .lv::after{font-size:15px; margin:-2px 0 0 2px;} .badge .sw{width:17px; height:17px;} .badge b{font-size:15px; letter-spacing:1px;}
-    .stats{gap:5px;} .stat{height:30px; padding:0 10px 0 4px; font-size:13px; gap:4px;} .stat .ic{width:22px; height:22px;} .stat .ic svg{width:12px; height:12px;}
-    .ctrl{gap:4px;} #hud .btn{width:30px; height:30px;} #hud .btn svg{width:13px; height:13px;}
-    #b-speed{min-width:46px; padding:0 7px; font-size:12px;} #b-speed::before{font-size:7px; letter-spacing:-2px; margin-right:2px;}
-    #hud .btn.skill{height:30px; padding:0 8px; font-size:11px; gap:4px;} #hud .btn.skill i{font-size:9px; padding:1px 4px;}
+    #hud{padding:3px 8px 0; gap:5px; align-items:center;}
+    .badge .lv{height:26px; padding:0 7px 0 8px; font-size:11px; letter-spacing:.1px;}
+    .badge .lv::after{font-size:13px; margin:-2px 0 0 1px;}
+    .badge .sw, .badge b{display:none;}
+    .stats{gap:4px;} .stat{height:26px; padding:0 9px 0 3px; font-size:12px; gap:3px;} .stat .ic{width:20px; height:20px;} .stat .ic svg{width:11px; height:11px;}
+    .ctrl{gap:4px;} #hud .btn{width:26px; height:26px;} #hud .btn svg{width:12px; height:12px;}
+    #b-speed{min-width:42px; padding:0 6px; font-size:11px;} #b-speed::before{font-size:6px; letter-spacing:-2px; margin-right:1px;}
+    #hud .btn.skill{height:26px; padding:0 7px; font-size:10.5px; gap:3px;} #hud .btn.skill i{font-size:8.5px; padding:0 4px;}
+    #waveInfo{top:auto; bottom:6px; left:50%; right:auto; transform:translateX(-50%); width:auto; max-width:min(240px, calc(100% - var(--side-w) - 170px)); height:26px; padding:0 10px 0 4px; border-radius:99px; font-size:10.5px; gap:4px; row-gap:0; flex-wrap:nowrap; overflow:hidden; white-space:nowrap; z-index:6;
+      background:linear-gradient(180deg, rgba(255,255,255,.94) 0%, rgba(240,250,255,.86) 100%); border:1.5px solid rgba(255,255,255,.95); color:#22405f;
+      box-shadow:0 3px 8px rgba(4,14,34,.32); -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px);}
+    #waveInfo::before{width:18px; height:18px; font-size:8px; flex:none;}
+    #waveInfo b{display:block; font-size:11px; color:#b0680c; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; min-width:0;}
+    #waveInfo .chip{display:none;}
     #hint{display:none;}
     #toast{top:14%; font-size:15px; padding:6px 16px; border-radius:14px; letter-spacing:2px;}
     #bar{position:static; display:block; padding:0;}
     #shop-toggle{display:none;}
     #app.shop-collapsed #shop{display:flex;}
-    #waveInfo{top:40px; left:auto; right:5px; width:var(--side-w); max-width:none; height:22px; padding:0 5px; border-radius:10px; font-size:10px; gap:3px; row-gap:0; flex-wrap:nowrap; overflow:hidden; white-space:nowrap; align-items:center; z-index:9;
-      background:linear-gradient(180deg, rgba(30,62,110,.86), rgba(12,30,64,.82)); border:1px solid rgba(168,214,255,.45); color:#eaf4ff;
-      -webkit-backdrop-filter:blur(8px) saturate(1.15); backdrop-filter:blur(8px) saturate(1.15); box-shadow:inset 0 1px 0 rgba(255,255,255,.22), 0 4px 10px rgba(4,14,34,.42);}
-    #waveInfo::before{width:15px; height:15px; font-size:7px; flex:none;}
-    #waveInfo b{display:block; font-size:9.5px; letter-spacing:-.2px; color:#fff; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; min-width:0;}
-    #waveInfo .chip{display:none;}
-    #plots{left:auto; right:5px; top:65px; bottom:auto; width:var(--side-w); height:22px; padding:0 5px; gap:4px; border-radius:10px; z-index:9;}
-    #plots .pic{width:16px; height:16px; box-shadow:none;} #plots .pic svg{width:10px; height:10px;} #plots .pic::after{display:none;}
+    #plots{left:6px; bottom:6px; top:auto; right:auto; width:auto; height:26px; padding:0 9px 0 3px; gap:4px; border-radius:99px; z-index:9;}
+    #plots .pic{width:20px; height:20px;} #plots .pic svg{width:11px; height:11px;} #plots .pic::after{display:none;}
     #plots .tx{flex-direction:row; align-items:baseline; gap:3px; line-height:1; white-space:nowrap;}
-    #plots .tx span{font-size:8.5px; letter-spacing:-.2px; color:#b9d8f5;} #plots .tx b{font-size:11.5px; color:#fff; text-shadow:none;}
-    #shop{position:absolute; left:auto; right:5px; top:90px; bottom:48px; transform:none; width:var(--side-w); margin:0; flex-direction:column; gap:3px; padding:4px 3px; overflow:hidden; z-index:8;
-      background:linear-gradient(180deg, rgba(24,50,94,.78), rgba(10,26,56,.74)); border:1.5px solid rgba(168,214,255,.42); border-radius:16px;
+    #plots .tx span{display:none;} #plots .tx b{font-size:12px; color:#fff; text-shadow:none;}
+    #shop{position:absolute; left:auto; right:4px; top:33px; bottom:47px; transform:none; width:var(--side-w); margin:0; flex-direction:column; gap:3px; padding:3px 2px; overflow:hidden; z-index:8;
+      background:linear-gradient(180deg, rgba(24,50,94,.78), rgba(10,26,56,.74)); border:1.5px solid rgba(168,214,255,.42); border-radius:14px;
       -webkit-backdrop-filter:blur(8px) saturate(1.15); backdrop-filter:blur(8px) saturate(1.15);
       box-shadow:inset 0 1px 0 rgba(255,255,255,.24), 0 8px 20px rgba(4,14,34,.5); pointer-events:auto;}
-    .card{flex:1 1 0; width:100%; height:auto; min-height:0; max-height:none; flex-direction:column; justify-content:center; gap:0; padding:1px 2px 2px; border-radius:11px; border-width:1.5px;
+    .card{flex:1 1 0; width:100%; height:auto; min-height:0; max-height:none; flex-direction:column; justify-content:center; gap:0; padding:1px 1px 2px; border-radius:10px; border-width:1.5px;
       background:linear-gradient(180deg,#ffffff 0%,#f2f9ff 55%,#d9ecfb 100%);
       box-shadow:0 2px 0 rgba(40,88,140,.68), 0 4px 8px rgba(4,16,40,.35), inset 0 1.5px 0 #fff;}
     .card:hover{transform:none; box-shadow:0 2px 0 rgba(40,88,140,.68), 0 4px 8px rgba(4,16,40,.35), inset 0 1.5px 0 #fff;}
     .card:active{transform:translateY(1px);}
     .card.sel{transform:none; border-color:#ffd166; box-shadow:0 0 0 2px #ffd166 inset, 0 2px 0 #b87412;}
-    .card .icon{width:clamp(26px, 8vh, 32px); height:clamp(26px, 8vh, 32px); border-radius:9px; border-width:1.5px;}
+    .card .icon{width:clamp(26px, 8.2vh, 34px); height:clamp(26px, 8.2vh, 34px); border-radius:9px; border-width:1.5px;}
     .card .info{flex:none; align-items:center; justify-content:center; gap:0; overflow:visible;}
     .card .nm{display:none;}
-    .card .pr{font-size:10.5px; gap:2px; line-height:1.05;} .card .pr svg{width:10px; height:10px;}
-    #b-next{position:absolute; left:auto; top:auto; right:5px; bottom:5px; z-index:8; width:var(--side-w); min-width:0; height:40px; padding:0 3px; border-radius:14px; gap:0; align-items:center; justify-content:center;}
-    #b-next::before{left:5px; right:5px;}
-    #b-next .bt{gap:3px; justify-content:center;} #b-next .bt svg{width:12px; height:12px;}
-    #next-t{font-size:12.5px; letter-spacing:.5px;} #b-next small{display:block; font-size:8px; max-width:100%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
-    #sel{right:calc(var(--side-w) + 12px); bottom:8px; width:min(250px, calc(100% - var(--side-w) - 20px)); padding:7px 9px; border-radius:15px; font-size:11px;}
-    #settings{right:8px; top:40px; width:170px; padding:5px; gap:4px; border-radius:14px;}
+    .card .pr{font-size:10px; gap:1px; line-height:1.05;} .card .pr svg{width:9px; height:9px;}
+    #b-next{position:absolute; left:auto; top:auto; right:4px; bottom:4px; z-index:8; width:var(--side-w); min-width:0; height:39px; padding:0 2px; border-radius:12px; gap:0; align-items:center; justify-content:center;}
+    #b-next::before{left:4px; right:4px;}
+    #b-next .bt{gap:2px; justify-content:center;} #b-next .bt svg{display:none;}
+    #next-t{font-size:11.5px; letter-spacing:.5px;} #b-next small{display:block; font-size:7.5px; letter-spacing:-.2px; max-width:100%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
+    #sel{right:calc(var(--side-w) + 10px); bottom:6px; width:min(250px, calc(100% - var(--side-w) - 18px)); padding:7px 9px; border-radius:15px; font-size:11px;}
+    #settings{right:6px; top:34px; width:170px; padding:5px; gap:4px; border-radius:14px;}
     #settings::before{right:11px;} #settings button{height:29px; font-size:11px; border-radius:9px; padding:0 8px;}
   }
   #app::after{content:''; position:absolute; inset:0; z-index:3; pointer-events:none; opacity:0; background:linear-gradient(90deg, rgba(8,16,48,.42) 0, rgba(8,16,48,0) 6%, rgba(8,16,48,0) 94%, rgba(8,16,48,.42) 100%);}
   @media (orientation:landscape) and (max-height:560px){ #app::after{opacity:1;} }
 @media (orientation:landscape) and (max-height:350px){
     #hud{padding:3px 7px 0; gap:5px;}
-    .badge .lv{height:26px; padding:0 7px 0 8px; font-size:10px;} .badge .lv::after{font-size:12px;} .badge .sw{width:14px; height:14px;} .badge b{font-size:13px;}
+    .badge .lv{height:26px; padding:0 7px 0 8px; font-size:10px;} .badge .lv::after{font-size:12px;} .badge .sw, .badge b{display:none;}
     .stat{height:26px; font-size:11.5px; padding:0 8px 0 3px; gap:4px;} .stat .ic{width:19px; height:19px;} .stat .ic svg{width:11px; height:11px;}
     #hud .btn{width:26px; height:26px;} #hud .btn svg{width:12px; height:12px;}
     #b-speed{min-width:38px; padding:0 6px; font-size:11px;} #b-speed::before{display:none;}
     #hud .btn.skill{height:26px; padding:0 6px; font-size:10px;} #hud .btn.skill i{display:none;}
-    #waveInfo{top:32px; height:19px; padding:0 4px; font-size:9px;} #waveInfo::before{width:13px; height:13px; font-size:6px;} #waveInfo b{font-size:9px;}
-    #plots{top:54px; height:19px; padding:0 4px;} #plots .pic{width:13px; height:13px;} #plots .pic svg{width:8px; height:8px;} #plots .tx span{display:none;} #plots .tx b{font-size:10.5px;}
-    #shop{top:76px; bottom:41px; gap:2px; padding:3px 2px; border-radius:12px;}
-    .card{min-height:0; border-radius:9px; padding:1px 1px 1px;} .card .icon{width:clamp(20px, 7vh, 26px); height:clamp(20px, 7vh, 26px); border-radius:7px;}
-    .card .pr{font-size:9px;} .card .pr svg{width:9px; height:9px;}
-    #b-next{height:34px; border-radius:11px; bottom:4px;} #next-t{font-size:11px;} #b-next small{display:none;}
+    #waveInfo{display:none;}
+    #plots{top:34px; left:auto; right:4px; bottom:auto; width:var(--side-w); height:18px; padding:0 4px; gap:3px; border-radius:9px; z-index:9;}
+    #plots .pic{width:13px; height:13px;} #plots .pic svg{width:8px; height:8px;} #plots .tx span{display:none;} #plots .tx b{font-size:10px;}
+    #shop{top:55px; bottom:39px; gap:2px; padding:3px 2px; border-radius:11px;}
+    .card{min-height:0; border-radius:9px; padding:1px 1px 1px;} .card .icon{width:clamp(20px, 7.4vh, 26px); height:clamp(20px, 7.4vh, 26px); border-radius:7px;}
+    .card .pr{font-size:8.5px;} .card .pr svg{width:8px; height:8px;}
+    #b-next{height:32px; border-radius:10px; bottom:4px;} #next-t{font-size:10.5px;} #b-next small{display:none;}
     #settings{top:31px; width:152px;} #settings button{height:26px; font-size:10px;}
   }
 </style>
@@ -3079,8 +3081,8 @@ if (typeof module !== 'undefined' && module.exports) module.exports = TDSim;
     const port = !land && vw <= 760;
     let T, B, L, R, sideW = 0;
     if (land) {
-      sideW = Math.max(96, Math.min(118, Math.round(vw * 0.14)));
-      T = tiny ? 34 : 38; B = 0; L = 2; R = sideW + 10;
+      sideW = Math.max(56, Math.min(68, Math.round(vw * 0.075)));
+      T = tiny ? 30 : 0; B = 0; L = 2; R = sideW + 8;
     } else if (port) {
       T = 124; B = 156; L = 6; R = 6;
     } else {
@@ -4294,10 +4296,10 @@ if (typeof module !== 'undefined' && module.exports) module.exports = TDSim;
       const bonus = Math.floor(s.prepLeft / HZ) * Sim.EARLY_GOLD_PER_SEC;
       elNext.disabled = false;
       elNextT.textContent = '开始战斗';
-      elNextS.textContent = window.__landMode ? `${sec}s 后自动开战` : `第 ${s.wave + 1} 波 · ${sec}s 后自动 · 提前 +¥${bonus}`;
+      elNextS.textContent = window.__landMode ? `${sec}s后自动开战` : `第 ${s.wave + 1} 波 · ${sec}s 后自动 · 提前 +¥${bonus}`;
     } else if (s.phase === PHASE.COMBAT) {
       elNext.disabled = true;
-      elNextT.textContent = window.__landMode ? `第${s.wave + 1}波进攻中` : `第 ${s.wave + 1} 波 进攻中`;
+      elNextT.textContent = window.__landMode ? `${s.wave + 1}波进攻中` : `第 ${s.wave + 1} 波 进攻中`;
       elNextS.textContent = LV.waves[s.wave].name;
     } else {
       elNext.disabled = true;
