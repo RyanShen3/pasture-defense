@@ -573,7 +573,9 @@
     #b-next::before{left:4px; right:4px;}
     #b-next .bt{gap:2px; justify-content:center;} #b-next .bt svg{display:none;}
     #next-t{font-size:11.5px; letter-spacing:.5px;} #b-next small{display:block; font-size:7.5px; letter-spacing:-.2px; max-width:100%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
-    #sel{right:calc(var(--side-w) + 10px); bottom:6px; width:min(250px, calc(100% - var(--side-w) - 18px)); padding:7px 9px; border-radius:15px; font-size:11px;}
+    /* 手机横屏 v11：信息面板整体缩到 50%，位置由 JS 选在遮挡塔位最少的一角 */
+    #sel{left:0; top:0; right:auto; bottom:auto; width:min(250px, calc(100% - var(--side-w) - 18px)); padding:7px 9px; border-radius:15px; font-size:11px;
+      transform:scale(.5); transform-origin:top left;}
     #settings{right:6px; top:34px; width:170px; padding:5px; gap:4px; border-radius:14px;}
     #settings::before{right:11px;} #settings button{height:29px; font-size:11px; border-radius:9px; padding:0 8px;}
   }
@@ -4266,7 +4268,51 @@ if (typeof module !== 'undefined' && module.exports) module.exports = TDSim;
 
   let lastWaveSig = '';
   let lastSelSig = '';
+  let lastSelPosSig = '';
   let lastPlotTxt = '';
+  // 手机横屏 v11：信息面板按 0.5 缩放后，自动挑选遮挡可建塔位最少的一角，避开 HUD 与当前选中的塔
+  const SEL_SCALE = 0.5;
+  function placeSel() {
+    if (!window.__landMode) { elSel.style.left = ''; elSel.style.top = ''; return; }
+    const vw = window.innerWidth, vh = window.innerHeight;
+    const pw = elSel.offsetWidth * SEL_SCALE, ph = elSel.offsetHeight * SEL_SCALE;
+    const appEl = document.getElementById('app');
+    const sideW = parseFloat(appEl.style.getPropertyValue('--side-w')) || 60;
+    const xMin = 4, xMax = Math.max(xMin, vw - sideW - 6 - pw);
+    const yMin = 32, yMax = Math.max(yMin, vh - 5 - ph);
+    const r = 23 * view.s;
+    const plots = [];
+    for (const p of LV.plots) plots.push([view.ox + (p[0] + 0.5) * CELL * view.s, view.oy + (p[1] + 0.5) * CELL * view.s]);
+    const tw = selIdx >= 0 ? s.towers[selIdx] : null;
+    const tx = tw && tw.active ? view.ox + tw.x * view.s : -9999, ty = tw && tw.active ? view.oy + tw.y * view.s : -9999;
+    const obs = [];
+    for (const id of ['hud', 'plots', 'waveInfo', 'shop', 'b-next']) {
+      const e = document.getElementById(id);
+      if (!e || e.classList.contains('hidden')) continue;
+      const cs = getComputedStyle(e);
+      if (cs.display === 'none' || cs.visibility === 'hidden') continue;
+      const b = e.getBoundingClientRect();
+      if (b.width > 1 && b.height > 1) obs.push([b.left - 3, b.top - 3, b.right + 3, b.bottom + 3]);
+    }
+    const hitObs = (x, y) => { let n = 0; for (const o of obs) if (x < o[2] && x + pw > o[0] && y < o[3] && y + ph > o[1]) n++; return n; };
+    const cands = [];
+    for (let yy = yMax; yy >= yMin - 0.5; yy -= 6) for (let xx = xMin; xx <= xMax + 0.5; xx += 6) cands.push([Math.min(xx, xMax), Math.max(yy, yMin)]);
+    let best = [xMax, yMax], bestScore = 1e9;
+    for (const c of cands) {
+      const x = c[0], y = c[1];
+      let score = hitObs(x, y) * 80;
+      for (const p of plots) {
+        const qx = Math.max(x, Math.min(p[0], x + pw)), qy = Math.max(y, Math.min(p[1], y + ph));
+        if ((p[0] - qx) ** 2 + (p[1] - qy) ** 2 < r * r) score += 10;
+      }
+      const qx = Math.max(x, Math.min(tx, x + pw)), qy = Math.max(y, Math.min(ty, y + ph));
+      if ((tx - qx) ** 2 + (ty - qy) ** 2 < (44 * view.s) ** 2) score += 500;
+      score += (xMax - x) * 0.002 + (yMax - y) * 0.004; // 同等条件下靠右下，方便拇指操作
+      if (score < bestScore) { bestScore = score; best = c; }
+    }
+    elSel.style.left = Math.round(best[0]) + 'px';
+    elSel.style.top = Math.round(best[1]) + 'px';
+  }
   function syncUI() {
     elGold.textContent = s.gold;
     elLife.textContent = s.lives;
@@ -4388,9 +4434,12 @@ if (typeof module !== 'undefined' && module.exports) module.exports = TDSim;
         });
       }
       elSel.classList.remove('hidden');
+      const posSig = selIdx + '|' + html + '|' + window.innerWidth + 'x' + window.innerHeight;
+      if (posSig !== lastSelPosSig) { lastSelPosSig = posSig; placeSel(); }
     } else {
       elSel.classList.add('hidden');
       lastSelSig = '';
+      lastSelPosSig = '';
     }
   }
 
