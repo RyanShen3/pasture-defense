@@ -1,0 +1,33 @@
+{
+  "name": "牧场防线 · 羊圈保卫战",
+  "short_name": "牧场防线",
+  "description": "十关牧场塔防：守护羊圈，击退狼群",
+  "lang": "zh-CN",
+  "start_url": "./index.html?sharecode=XVXITKNVJQ",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": [
+    "fullscreen",
+    "standalone"
+  ],
+  "orientation": "landscape",
+  "background_color": "#1c5a94",
+  "theme_color": "#1c5a94",
+  "categories": [
+    "games"
+  ],
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
